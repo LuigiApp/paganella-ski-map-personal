@@ -1,1 +1,30 @@
-{"name": "Paganella Ski Map", "short_name": "Paganella", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#edf5fa", "theme_color": "#103c58", "icons": [{"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}, {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+{
+  "name": "Andalo 2027 - Paganella Ski Map",
+  "short_name": "Andalo 2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf5fa",
+  "theme_color": "#103c58",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Paganella Ski Map, versione 1.0.1"
+}
