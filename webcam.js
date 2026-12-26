@@ -1,28 +1,15 @@
 (()=>{
 'use strict';
-const COMMON='https://www.andalovacanze.com/en/webcams';
 const cams=[
- {name:'Cima Paganella',coords:[11.03744,46.14327],url:COMMON},
- {name:'Rifugio La Roda',coords:[11.036930,46.142450],url:COMMON},
- {name:'Dosson',coords:[11.015970,46.153503],url:'https://dosson.panomax.com/'},
- {name:'Meriz',coords:[11.050633,46.163805],url:'https://meriz.panomax.com/'},
- {name:'Prati di Gaggia (Teresat)',coords:[10.996324,46.150128],url:'https://paganella.panomax.com/teresat'},
- {name:'Arrivo Paganella 2',coords:[11.014947,46.141717],url:COMMON},
- {name:'Rifugio Albi de Mez',coords:[11.023949,46.146550],url:'https://www.visittrentino.info/it/webcams/rifugio-albi-de-mez_w_4136'}
-];
-const panel=document.getElementById('webcamPanel'),button=document.getElementById('webcamToggle'),close=document.getElementById('webcamClose'),list=document.getElementById('webcamList'),map=window.paganellaMap;
-if(!panel||!button||!map)return;
-function link(cam){const a=document.createElement('a');a.href=cam.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Guarda webcam ufficiale ↗';return a}
-function open(){panel.hidden=false;button.setAttribute('aria-expanded','true')}
-function hide(){panel.hidden=true;button.setAttribute('aria-expanded','false');button.focus()}
-button.addEventListener('click',()=>panel.hidden?open():hide());close.addEventListener('click',hide);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide()});
-for(const cam of cams){
- const row=document.createElement('article');row.className='webcam-card';
- const h=document.createElement('strong');h.textContent='📷 '+cam.name;row.append(h);
- const p=document.createElement('p');p.textContent='Marker nella zona di riferimento; posizione esatta della telecamera non verificata.';row.append(p,link(cam));list.append(row);
- const el=document.createElement('button');el.type='button';el.className='webcam-pin';el.textContent='📷';el.title='Webcam '+cam.name;el.setAttribute('aria-label','Webcam '+cam.name);
- el.addEventListener('click',()=>{open();row.scrollIntoView({block:'nearest',behavior:'smooth'});row.classList.add('webcam-highlight');setTimeout(()=>row.classList.remove('webcam-highlight'),1500)});
- new maplibregl.Marker({element:el,anchor:'bottom',offset:[14,-7]}).setLngLat(cam.coords).addTo(map);
-}
+['Cima Paganella',[11.03744,46.14327],'https://www.visittrentino.info/it/webcams/cima-paganella_w_2390413'],
+['Rifugio La Roda',[11.036930,46.142450],'https://www.visittrentino.info/it/webcams/rifugio-la-roda_w_4132'],
+['Dosson',[11.015970,46.153503],'https://dosson.panomax.com/'],
+['Meriz',[11.050633,46.163805],'https://meriz.panomax.com/'],
+['Prati di Gaggia',[10.996324,46.150128],'https://paganella.panomax.com/teresat'],
+['Arrivo Paganella 2',[11.014947,46.141717],'https://www.andalovacanze.com/en/webcams'],
+['Rifugio Albi de Mez',[11.023949,46.146550],'https://www.visittrentino.info/it/webcams/rifugio-albi-de-mez_w_4136']];
+const map=window.paganellaMap,btn=document.getElementById('webcamToggle');if(!map||!btn)return;
+const markers=cams.map(([name,coords,url])=>{const el=document.createElement('button');el.type='button';el.className='webcam-pin';el.textContent='📷';el.title=name;el.setAttribute('aria-label','Apri webcam '+name);el.addEventListener('click',e=>{e.stopPropagation();window.open(url,'_blank','noopener,noreferrer')});return new maplibregl.Marker({element:el,anchor:'bottom',offset:[14,-7]}).setLngLat(coords).addTo(map)});
+let visible=true;btn.setAttribute('aria-pressed','true');btn.removeAttribute('aria-expanded');btn.removeAttribute('aria-controls');
+btn.addEventListener('click',()=>{visible=!visible;markers.forEach(m=>{m.getElement().style.display=visible?'':'none'});btn.setAttribute('aria-pressed',String(visible))});
 })();
