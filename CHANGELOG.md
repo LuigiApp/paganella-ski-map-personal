@@ -1,3 +1,7 @@
+## 2.0.1 - Miglioramenti interfaccia
+- Barra superiore compatta; meteo in basso a destra; GPS a mirino; quattro pulsanti dei livelli sempre visibili.
+- Disclaimer completo mantenuto nella pagina Novità; cache PWA aggiornata.
+
 # Changelog - Andalo 2027
 
 ## 2.0.0 - 27 dicembre 2026

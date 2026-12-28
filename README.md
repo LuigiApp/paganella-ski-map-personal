@@ -1,6 +1,6 @@
 # Andalo 2027 · Paganella Ski Map
 
-Versione **2.0.0**. PWA statica per GitHub Pages, MapLibre + GeoJSON.
+Versione **2.0.1**. PWA statica per GitHub Pages, MapLibre + GeoJSON.
 
 ## Pubblicazione
 Carica **tutti** i file della cartella alla radice del branch GitHub scelto. Verifica in anteprima prima di unire in `main`. Nessun build necessario.
