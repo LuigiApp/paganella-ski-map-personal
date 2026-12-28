@@ -1,4 +1,8 @@
+## 2.0.2 - Hotel Diana e Bass
+- Indicatore sempre visibile per i due hotel; nuova cache e numero versione.
+
 ## 2.0.1 - Miglioramenti interfaccia
+- Indicatore permanente Hotel Diana / Hotel Bass con link Google Maps e posizione di zona indicativa.
 - Barra superiore compatta; meteo in basso a destra; GPS a mirino; quattro pulsanti dei livelli sempre visibili.
 - Disclaimer completo mantenuto nella pagina Novità; cache PWA aggiornata.
 
