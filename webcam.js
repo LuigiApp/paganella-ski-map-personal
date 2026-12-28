@@ -10,6 +10,6 @@ const cams=[
 ['Rifugio Albi de Mez',[11.023949,46.146550],'https://www.visittrentino.info/it/webcams/rifugio-albi-de-mez_w_4136']];
 const map=window.paganellaMap,btn=document.getElementById('webcamToggle');if(!map||!btn)return;
 const markers=cams.map(([name,coords,url])=>{const el=document.createElement('button');el.type='button';el.className='webcam-pin';el.textContent='📷';el.title=name;el.setAttribute('aria-label','Apri webcam '+name);el.addEventListener('click',e=>{e.stopPropagation();window.open(url,'_blank','noopener,noreferrer')});return new maplibregl.Marker({element:el,anchor:'bottom',offset:[14,-7]}).setLngLat(coords).addTo(map)});
-let visible=true;btn.setAttribute('aria-pressed','true');btn.removeAttribute('aria-expanded');btn.removeAttribute('aria-controls');
+let visible=false;markers.forEach(m=>m.getElement().style.display='none');btn.setAttribute('aria-pressed','false');btn.removeAttribute('aria-expanded');btn.removeAttribute('aria-controls');
 btn.addEventListener('click',()=>{visible=!visible;markers.forEach(m=>{m.getElement().style.display=visible?'':'none'});btn.setAttribute('aria-pressed',String(visible))});
 })();
