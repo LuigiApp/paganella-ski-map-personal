@@ -1,9 +1,7 @@
-## v2.1.0 - GPS intelligente
-- Interruttore GPS auto, inizialmente OFF, con preferenza salvata localmente.
-- Quando ON, posizione all’apertura e al ritorno in primo piano, senza tracciamento continuo.
-- Mirino GPS manuale sempre disponibile.
-- Timeout 8 secondi; cache posizione massima 30 secondi; richieste automatiche limitate.
-- Nessun aggiornamento automatico con GPS auto OFF.
+## v2.1.1 - intestazione compatta
+- Rimossi dalla barra i conteggi piste/impianti e la riga di riepilogo LiftRadar; dati sottostanti invariati.
+- GPS auto spostato accanto al mirino, OFF predefinito e preferenza salvata.
+- Localizzazione automatica all’apertura/rientro solo se attiva.
 
 ## 2.0.2 - Hotel Diana e Bass
 - Indicatore sempre visibile per i due hotel; nuova cache e numero versione.
