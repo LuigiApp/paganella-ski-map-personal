@@ -1,3 +1,7 @@
+### Correzione layout v2.1.1
+- Riquadro titolo ristretto e ancorato a sinistra.
+- Mirino e casetta impilati sul bordo destro.
+
 ## v2.1.1 - intestazione compatta
 - Rimossi dalla barra i conteggi piste/impianti e la riga di riepilogo LiftRadar; dati sottostanti invariati.
 - GPS auto spostato accanto al mirino, OFF predefinito e preferenza salvata.
