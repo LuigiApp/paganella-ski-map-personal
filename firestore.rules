@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function ownerId() { return 'INSERISCI_UID_LUIGI'; }
+  function isOwner() { return signed() && request.auth.uid == ownerId(); }
+  function groupPath() { return /databases/$(database)/documents/groups/andalo-2027; }
+  function memberPath(uid) { return /databases/$(database)/documents/groups/andalo-2027/members/$(uid); }
+  function invitePath(code) { return /databases/$(database)/documents/groups/andalo-2027/invites/$(code); }
+  function member() { return signed() && exists(memberPath(request.auth.uid)); }
+  match /groups/{groupId} {
+   allow create: if groupId == 'andalo-2027' && isOwner() && request.resource.data.keys().hasOnly(['owner','title','createdAt']) && request.resource.data.owner == request.auth.uid;
+   allow get: if groupId == 'andalo-2027' && member();
+   allow update, delete: if false;
+   match /members/{uid} {
+    allow get: if groupId == 'andalo-2027' && signed() && (request.auth.uid == uid || member());
+    allow list: if false;
+    allow create: if groupId == 'andalo-2027' && signed() && uid == request.auth.uid
+      && request.resource.data.keys().hasOnly(['name','joinedAt','inviteId'])
+      && request.resource.data.name is string && request.resource.data.name.size() <= 28
+      && ((isOwner() && !('inviteId' in request.resource.data))
+      || (request.resource.data.inviteId is string
+          && exists(invitePath(request.resource.data.inviteId))
+          && get(invitePath(request.resource.data.inviteId)).data.claimedBy == null
+          && getAfter(invitePath(request.resource.data.inviteId)).data.claimedBy == uid));
+    allow update: if groupId == 'andalo-2027' && signed() && uid == request.auth.uid
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+      && request.resource.data.name is string && request.resource.data.name.size() <= 28;
+    allow delete: if false;
+   }
+   match /invites/{code} {
+    allow get: if groupId == 'andalo-2027' && signed() && code.size() == 36;
+    allow list: if false;
+    allow create: if groupId == 'andalo-2027' && isOwner() && code.size() == 36
+      && request.resource.data.keys().hasOnly(['createdBy','claimedBy','expiresAt'])
+      && request.resource.data.createdBy == request.auth.uid
+      && request.resource.data.claimedBy == null
+      && request.resource.data.expiresAt is timestamp
+      && request.resource.data.expiresAt > request.time
+      && request.resource.data.expiresAt < request.time + duration.value(2,'d');
+    allow update: if groupId == 'andalo-2027' && signed() && resource.data.claimedBy == null
+      && resource.data.expiresAt > request.time
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimedBy'])
+      && request.resource.data.claimedBy == request.auth.uid
+      && existsAfter(memberPath(request.auth.uid))
+      && getAfter(memberPath(request.auth.uid)).data.inviteId == code;
+    allow delete: if isOwner();
+   }
+   match /positions/{uid} {
+    allow get, list: if groupId == 'andalo-2027' && member();
+    allow create, update: if groupId == 'andalo-2027' && member() && uid == request.auth.uid
+      && request.resource.data.keys().hasOnly(['lat','lng','name','updatedAt'])
+      && request.resource.data.lat is number && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
+      && request.resource.data.lng is number && request.resource.data.lng >= -180 && request.resource.data.lng <= 180
+      && request.resource.data.name is string && request.resource.data.name.size() <= 28
+      && request.resource.data.updatedAt == request.time;
+    allow delete: if groupId == 'andalo-2027' && signed() && uid == request.auth.uid;
+   }
+  }
+ }
+}
