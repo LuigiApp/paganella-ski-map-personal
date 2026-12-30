@@ -30,6 +30,34 @@ const bounds=new maplibregl.LngLatBounds();function visit(c){if(typeof c[0]==='n
 map.on('load',init);map.on('error',e=>{if(!ready&&e.error)warn('Cartografia non disponibile. Controlla la connessione Internet.')});
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.layer;show[id]=!show[id];b.setAttribute('aria-pressed',String(show[id]));for(const layer of [id,id+'-label'])if(map.getLayer(layer))map.setLayoutProperty(layer,'visibility',show[id]?'visible':'none')}));
 $('#reset').addEventListener('click',()=>map.flyTo({center:[11.024,46.153],zoom:12.7}));
-$('#gps').addEventListener('click',()=>{if(!navigator.geolocation){warn('GPS non disponibile su questo dispositivo.');return}navigator.geolocation.getCurrentPosition(pos=>{const c=[pos.coords.longitude,pos.coords.latitude];if(geoMarker)geoMarker.remove();geoMarker=new maplibregl.Marker({color:'#1475c9'}).setLngLat(c).addTo(map);map.flyTo({center:c,zoom:15})},err=>warn('Impossibile ottenere la posizione: '+err.message),{enableHighAccuracy:true,timeout:12000,maximumAge:15000})});
+// GPS intelligente: nessuna richiesta automatica finche l'utente non abilita l'opzione.
+const gpsAutoToggle=document.getElementById('gpsAuto');
+let gpsAuto=false, gpsRequestInFlight=false, gpsLastRequest=0;
+try{gpsAuto=localStorage.getItem('andalo-gps-auto')==='true'}catch(e){}
+if(gpsAutoToggle){gpsAutoToggle.checked=gpsAuto;gpsAutoToggle.addEventListener('change',()=>{
+ gpsAuto=gpsAutoToggle.checked;
+ try{localStorage.setItem('andalo-gps-auto',String(gpsAuto))}catch(e){}
+ if(gpsAuto)requestPosition(true);
+});}
+function requestPosition(manual=false){
+ if(!navigator.geolocation){if(manual)warn('GPS non disponibile su questo dispositivo.');return;}
+ if(gpsRequestInFlight)return;
+ const now=Date.now();if(!manual&&now-gpsLastRequest<15000)return;
+ gpsRequestInFlight=true;gpsLastRequest=now;
+ navigator.geolocation.getCurrentPosition(pos=>{
+  gpsRequestInFlight=false;
+  // Se la modalita automatica e stata spenta nel frattempo, ignora la risposta.
+  if(!manual&&!gpsAuto)return;
+  const c=[pos.coords.longitude,pos.coords.latitude];
+  if(geoMarker)geoMarker.remove();
+  geoMarker=new maplibregl.Marker({color:'#1475c9'}).setLngLat(c).addTo(map);
+  map.flyTo({center:c,zoom:15});
+ },err=>{gpsRequestInFlight=false;if(manual)warn('Impossibile ottenere la posizione: '+err.message)},
+ {enableHighAccuracy:true,timeout:8000,maximumAge:30000});
+}
+$('#gps').addEventListener('click',()=>requestPosition(true));
+window.addEventListener('load',()=>{if(gpsAuto)requestPosition(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gpsAuto)requestPosition(false)});
+window.addEventListener('focus',()=>{if(gpsAuto)requestPosition(false)});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
