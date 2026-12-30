@@ -10,7 +10,3 @@ Carica **tutti** i file della cartella alla radice del branch GitHub scelto. Ver
 
 ## Novità
 Vedi [CHANGELOG.md](CHANGELOG.md) e la pagina [novita.html](novita.html).
-
-
-### v2.1.0 GPS intelligente
-GPS auto e disattivato per impostazione predefinita. Se abilitato, la posizione viene richiesta all’apertura e al ritorno nell’app; nessun tracciamento in background. Il pulsante mirino rimane manuale. La geolocalizzazione richiede HTTPS e consenso del browser.
